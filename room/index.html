@@ -27,7 +27,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .how b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;margin-left:8px;font-size:16px}
 .lv{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .lv button{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:20px;padding:14px 20px;font-size:22px;font-weight:700}
-.lv .sym{font-size:30px;width:36px;text-align:center;color:var(--gold)}
+#go{background:var(--coral);font-size:28px;padding:20px 24px;justify-content:center}
 .lv small{font-weight:400;font-size:16px;opacity:.85;margin-right:auto}
 
 /* game */
@@ -98,14 +98,12 @@ svg#room{height:100%;width:100%;touch-action:none;user-select:none;-webkit-user-
       <div><b>3</b>לוחצים <strong>בדיקה</strong>, ואז בוחרים את המילה החסרה</div>
     </div>
     <div class="lv">
-      <button data-lv="a"><span class="sym">●</span>עיגול<small class="en">in · on · under</small></button>
-      <button data-lv="b"><span class="sym">■</span>ריבוע<small class="en">my / mine · going · at</small></button>
-      <button data-lv="c"><span class="sym">▲</span>משולש<small>משימות כפולות</small></button>
+      <button id="go">מתחילים<small>12 משימות</small></button>
     </div>
   </section>
 
   <section class="scr" id="game">
-    <div class="top"><span class="sym" id="lvSym"></span><div class="dots" id="dots"></div>
+    <div class="top"><div class="dots" id="dots"></div>
       <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="score">0</span></div>
       <button class="home" id="home">יציאה</button></div>
     <div class="bar">
@@ -130,15 +128,15 @@ svg#room{height:100%;width:100%;touch-action:none;user-select:none;-webkit-user-
   <section class="scr" id="end">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg> <span id="endScore"></span></div>
     <p id="endMsg"></p>
-    <button id="again">עוד פעם</button>
-    <button id="menu">לבחור רמה אחרת</button>
+    <button id="again">עוד 12 משימות חדשות</button>
+    <button id="menu">למסך הפתיחה</button>
   </section>
 </div>
 
 <script>
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
-const SYM = {a: '●', b: '■', c: '▲'};
+
 
 /* ---------- the room ---------- */
 // zones: [x1,y1,x2,y2, snapX, snapY]. "who" = which draggables may land there.
@@ -260,7 +258,11 @@ function person(shirt, longHair, name) {
 }
 
 /* ---------- state ---------- */
-let DATA, lv, ri, stars, triesAction, triesMini, items = {}, sel = null;
+// two mixed sets of 12 (in/on/under, a/an, going/goes, my/mine, at), easy → hard
+const SETS = [
+  ['a1','a2','b1','a4','b4','c3','a5','b6','c5','b3','c2','c7'],
+  ['a3','a7','b2','a6','b5','c6','a8','b7','c1','b8','c4','c8']];
+let DATA, PATH, set = -1, lv, ri, stars, triesAction, triesMini, items = {}, sel = null;
 const svg = $('room');
 
 function audio(name) { return `audio/${name}.mp3`; }
@@ -295,8 +297,10 @@ function place(id, zone, x, y) {
   it.g.setAttribute('transform', `translate(${it.x} ${it.y}) scale(1.2)`);
 }
 
+function cur() { const k = PATH[ri]; lv = k[0]; return DATA.levels[lv][+k.slice(1) - 1]; }
+function key() { return PATH[ri]; }
 function buildRound() {
-  const R = DATA.levels[lv][ri];
+  const R = cur();
   svg.innerHTML = ROOM_SVG;
   items = {}; sel = null;
   const n = R.items.length, gap = 380 / n;
@@ -313,8 +317,7 @@ function buildRound() {
     place(id, (R.start || {})[id] || null, trayX, 700);
     g.addEventListener('pointerdown', down);
   });
-  $('lvSym').textContent = SYM[lv];
-  $('dots').innerHTML = DATA.levels[lv].map((_, j) => `<i class="${j < ri ? 'done' : j === ri ? 'on' : ''}"></i>`).join('');
+  $('dots').innerHTML = PATH.map((_, j) => `<i class="${j < ri ? 'done' : j === ri ? 'on' : ''}"></i>`).join('');
   $('say').textContent = R.say; $('say').classList.remove('on');
   $('sheet').classList.remove('on');
   triesAction = 0; triesMini = 0;
@@ -365,13 +368,13 @@ svg.addEventListener('pointerup', ev => {
 
 function zoneOk(have, want) { return have === want || (have && have.startsWith(want + '-')); }
 function check() {
-  const R = DATA.levels[lv][ri];
+  const R = cur();
   const ok = Object.entries(R.goals).every(([id, z]) => zoneOk(items[id].zone, z));
   triesAction++;
   if (!ok) {
     $('bCheck').classList.remove('shake'); void $('bCheck').offsetWidth; $('bCheck').classList.add('shake');
     toast(triesAction === 1 ? 'עוד לא. נקשיב שוב?' : 'אפשר ללחוץ "לאט" או "לקרוא"');
-    play(audio(`${lv}${ri + 1}-${triesAction > 1 ? 'slow' : 'norm'}`), triesAction > 1 ? $('bSlow') : $('bPlay'));
+    play(audio(`${key()}-${triesAction > 1 ? 'slow' : 'norm'}`), triesAction > 1 ? $('bSlow') : $('bPlay'));
     return;
   }
   if (triesAction === 1) addStar();
@@ -397,33 +400,34 @@ function showMini(R) {
   $('sheet').classList.remove('done'); $('sheet').classList.add('on');
 }
 
-function startLevel(l) {
-  lv = l; ri = 0; stars = 0; $('score').textContent = 0;
+function startGame() {
+  set = (set + 1) % SETS.length; PATH = SETS[set];
+  ri = 0; stars = 0; $('score').textContent = 0;
   show('game'); buildRound();
   play(audio('intro'));
-  player.onended = () => play(audio(`${lv}1-norm`), $('bPlay'));
+  player.onended = () => play(audio(`${key()}-norm`), $('bPlay'));
 }
 function next() {
   ri++;
-  if (ri >= DATA.levels[lv].length) return finish();
-  buildRound(); play(audio(`${lv}${ri + 1}-norm`), $('bPlay'));
+  if (ri >= PATH.length) return finish();
+  buildRound(); play(audio(`${key()}-norm`), $('bPlay'));
 }
 function finish() {
-  const max = DATA.levels[lv].length * 2;
+  const max = PATH.length * 2;
   $('endScore').textContent = `${stars} / ${max}`;
-  $('endMsg').textContent = stars >= max - 2 ? 'מעולה! נסו את הרמה הבאה.' : stars >= max / 2 ? 'יפה מאוד! עוד סיבוב ותגיעו לכל הכוכבים.' : 'כל הכבוד שסיימתם! עוד פעם, ובפעם הזו להקשיב לאט.';
+  $('endMsg').textContent = stars >= max - 2 ? 'מעולה! יש עוד 12 משימות חדשות.' : stars >= max / 2 ? 'יפה מאוד! עוד סיבוב ותגיעו לכל הכוכבים.' : 'כל הכבוד שסיימתם! עוד פעם, ובפעם הזו להקשיב לאט.';
   show('end');
 }
 function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
 
-document.querySelectorAll('.lv button').forEach(b => b.onclick = () => startLevel(b.dataset.lv));
-$('bPlay').onclick = () => play(audio(`${lv}${ri + 1}-norm`), $('bPlay'));
-$('bSlow').onclick = () => play(audio(`${lv}${ri + 1}-slow`), $('bSlow'));
+$('go').onclick = startGame;
+$('bPlay').onclick = () => play(audio(`${key()}-norm`), $('bPlay'));
+$('bSlow').onclick = () => play(audio(`${key()}-slow`), $('bSlow'));
 $('bText').onclick = () => $('say').classList.toggle('on');
 $('bCheck').onclick = check;
 $('next').onclick = next;
 $('home').onclick = () => { player.pause(); show('start'); };
-$('again').onclick = () => startLevel(lv);
+$('again').onclick = startGame;
 $('menu').onclick = () => show('start');
 
 fetch('rounds.json').then(r => r.json()).then(d => { DATA = d; });
