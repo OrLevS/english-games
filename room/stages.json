@@ -1,0 +1,330 @@
+{
+ "talk": {
+  "lines": [
+   {
+    "who": "Ben",
+    "en": "Hi, Noa! Um... do you want to go to the mall this week? I need a new bag.",
+    "s": 0.0,
+    "e": 6.32
+   },
+   {
+    "who": "Noa",
+    "en": "Yeah, sure! When?",
+    "s": 6.67,
+    "e": 8.51
+   },
+   {
+    "who": "Ben",
+    "en": "Are you free on Monday?",
+    "s": 8.86,
+    "e": 10.3
+   },
+   {
+    "who": "Noa",
+    "en": "Monday... no, sorry. I go to football on Mondays. At four.",
+    "s": 10.65,
+    "e": 15.61
+   },
+   {
+    "who": "Ben",
+    "en": "Oh, right. What about Tuesday?",
+    "s": 15.96,
+    "e": 18.2
+   },
+   {
+    "who": "Noa",
+    "en": "Ugh. I'm going to the dentist on Tuesday. In the afternoon.",
+    "s": 18.55,
+    "e": 24.15
+   },
+   {
+    "who": "Ben",
+    "en": "Poor you! And Wednesday?",
+    "s": 24.5,
+    "e": 28.9
+   },
+   {
+    "who": "Noa",
+    "en": "I have an English test on Wednesday. Sorry!",
+    "s": 29.25,
+    "e": 31.89
+   },
+   {
+    "who": "Ben",
+    "en": "Okay... Thursday? My sister goes to a dance class at four, but I'm free at five.",
+    "s": 32.24,
+    "e": 39.76
+   },
+   {
+    "who": "Noa",
+    "en": "Thursday at five is perfect! Where?",
+    "s": 40.11,
+    "e": 42.67
+   },
+   {
+    "who": "Ben",
+    "en": "At the bus stop. Oh, and I have your umbrella in my bag. A blue umbrella.",
+    "s": 43.02,
+    "e": 48.94
+   },
+   {
+    "who": "Noa",
+    "en": "A blue umbrella? That's not mine. Mine is red!",
+    "s": 49.29,
+    "e": 52.81
+   },
+   {
+    "who": "Ben",
+    "en": "Really? So whose is it? Okay, see you on Thursday!",
+    "s": 53.16,
+    "e": 59.56
+   },
+   {
+    "who": "Noa",
+    "en": "Bye!",
+    "s": 59.91,
+    "e": 61.35
+   }
+  ],
+  "len": 61.7,
+  "qs": [
+   {
+    "q": "Where does Ben want to go?",
+    "opts": [
+     "to the park",
+     "to the mall",
+     "to the dentist",
+     "to school"
+    ],
+    "ok": 1,
+    "a": "He wants to go to the mall.",
+    "seg": [
+     0.0,
+     6.32
+    ]
+   },
+   {
+    "q": "What does Ben need?",
+    "opts": [
+     "a new bag",
+     "an umbrella",
+     "a new phone",
+     "a ball"
+    ],
+    "ok": 0,
+    "a": "He needs a new bag.",
+    "seg": [
+     0.0,
+     6.32
+    ]
+   },
+   {
+    "q": "When does Noa go to football?",
+    "opts": [
+     "on Monday at four",
+     "on Tuesday at four",
+     "on Monday at five",
+     "on Thursday at five"
+    ],
+    "ok": 0,
+    "a": "She goes to football on Mondays, at four.",
+    "seg": [
+     8.86,
+     15.61
+    ]
+   },
+   {
+    "q": "Where is Noa going on Tuesday?",
+    "opts": [
+     "to the mall",
+     "to football",
+     "to the dentist",
+     "to a party"
+    ],
+    "ok": 2,
+    "a": "She is going to the dentist.",
+    "seg": [
+     15.96,
+     24.15
+    ]
+   },
+   {
+    "q": "What does Noa have on Wednesday?",
+    "opts": [
+     "a dance class",
+     "an English test",
+     "a football game",
+     "a party"
+    ],
+    "ok": 1,
+    "a": "She has an English test.",
+    "seg": [
+     29.25,
+     31.89
+    ]
+   },
+   {
+    "q": "Who goes to a dance class?",
+    "opts": [
+     "Noa",
+     "Ben",
+     "Ben's sister",
+     "Noa's mom"
+    ],
+    "ok": 2,
+    "a": "Ben's sister goes to a dance class.",
+    "seg": [
+     32.24,
+     39.76
+    ]
+   },
+   {
+    "q": "When and where do they meet?",
+    "opts": [
+     "on Thursday at five, at the bus stop",
+     "on Thursday at four, at the mall",
+     "on Monday at five, at the bus stop",
+     "on Tuesday at five, at school"
+    ],
+    "ok": 0,
+    "a": "They meet on Thursday at five, at the bus stop.",
+    "seg": [
+     32.24,
+     48.94
+    ]
+   },
+   {
+    "q": "What does Noa say about the blue umbrella?",
+    "opts": [
+     "\"It's mine!\"",
+     "\"That's not mine. Mine is red.\"",
+     "\"It's my umbrella.\"",
+     "\"It's in my bag.\""
+    ],
+    "ok": 1,
+    "a": "That's not mine. Mine is red.",
+    "seg": [
+     43.02,
+     52.81
+    ]
+   }
+  ]
+ },
+ "day": {
+  "title": "Noa's Thursday",
+  "rows": [
+   [
+    "8:00",
+    "school",
+    "book"
+   ],
+   [
+    "2:00",
+    "lunch · home",
+    "house"
+   ],
+   [
+    "3:00",
+    "an art class",
+    "brush"
+   ],
+   [
+    "5:00",
+    "Ben · the bus stop",
+    "bus"
+   ],
+   [
+    "5:30",
+    "the mall · a new bag for Ben",
+    "bag"
+   ],
+   [
+    "7:00",
+    "dinner · grandma's house",
+    "heart"
+   ]
+  ],
+  "icons": {
+   "brush": "<path d=\"M14.5 4.5l5 5-7.5 7.5-5-5z\"/><path d=\"M7 12c-2.5.5-3.5 2.5-3.5 4.5S2.5 20 2.5 20s4 .5 6-1 2-3 1.5-4.5\"/>",
+   "book": "<path d=\"M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z\"/><path d=\"M12 6v13\"/>",
+   "bag": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6.5a3 3 0 0 1 6 0V8\"/>",
+   "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>",
+   "bus": "<rect x=\"5\" y=\"3.5\" width=\"14\" height=\"14\" rx=\"2.5\"/><path d=\"M5 11h14M8 17.5V20M16 17.5V20\"/><circle cx=\"8.5\" cy=\"14.3\" r=\".8\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"14.3\" r=\".8\" fill=\"currentColor\"/>",
+   "house": "<path d=\"M3.5 11 12 4l8.5 7\"/><path d=\"M5.5 9.5V20h13V9.5\"/><path d=\"M10 20v-5.5h4V20\"/>"
+  },
+  "qs": [
+   {
+    "q": "Where is Noa at eight?",
+    "opts": [
+     "at school",
+     "at home",
+     "at the mall"
+    ],
+    "a": "She is at school."
+   },
+   {
+    "q": "When does Noa have lunch?",
+    "opts": [
+     "at two",
+     "at three",
+     "at five"
+    ],
+    "a": "She has lunch at two, at home."
+   },
+   {
+    "q": "What does Noa have at three?",
+    "opts": [
+     "an art class",
+     "a piano lesson",
+     "an English test"
+    ],
+    "a": "She has an art class."
+   },
+   {
+    "q": "Where does Noa meet Ben?",
+    "opts": [
+     "at the bus stop",
+     "at school",
+     "in the park"
+    ],
+    "a": "She meets Ben at the bus stop."
+   },
+   {
+    "q": "When does Noa meet Ben?",
+    "opts": [
+     "at five",
+     "at four",
+     "at seven"
+    ],
+    "a": "She meets Ben at five."
+   },
+   {
+    "q": "Where are Noa and Ben going after the bus stop?",
+    "opts": [
+     "to the mall",
+     "to school",
+     "to the dentist"
+    ],
+    "a": "They are going to the mall."
+   },
+   {
+    "q": "Where is Noa at seven?",
+    "opts": [
+     "at her grandma's house",
+     "at the bus stop",
+     "at an art class"
+    ],
+    "a": "She is at her grandma's house."
+   },
+   {
+    "q": "Noa says: The new bag is not ___. It's Ben's.",
+    "opts": [
+     "mine",
+     "my",
+     "me"
+    ],
+    "a": "The new bag is not mine. It's Ben's."
+   }
+  ]
+ }
+}

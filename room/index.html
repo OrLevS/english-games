@@ -76,13 +76,73 @@ svg#room{height:100%;width:100%;touch-action:none;user-select:none;-webkit-user-
 .next{display:none;width:100%;margin-top:14px;height:56px;border-radius:18px;background:var(--navy);color:#fff;font-size:21px;font-weight:700}
 .next.on{display:block}
 
+/* stages list on start */
+.stages{display:flex;flex-direction:column;gap:8px;text-align:right}
+.stages div{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--beige);border-radius:18px;padding:10px 14px;font-size:18px}
+.stages b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--beige);font-size:17px;flex:0 0 auto}
+.stages div.done b{background:var(--teal);color:#fff}
+.stages div.now{border-color:var(--coral)}
+.stages div.now b{background:var(--coral);color:#fff}
+.stages small{margin-right:auto;color:#8a7b6a;font-size:15px}
+
+/* stage 2: the talk */
+.pad{padding:6px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.player{background:#fff;border:3px solid var(--beige);border-radius:22px;padding:10px 14px 12px}
+.who2{display:flex;justify-content:space-around;direction:ltr}
+.who2 div{display:flex;flex-direction:column;align-items:center;opacity:.35;transition:.2s;font:800 17px/1 var(--en)}
+.who2 div.on{opacity:1;transform:scale(1.08)}
+.who2 svg{width:62px;height:66px}
+.tline{position:relative;height:34px;margin:8px 0 2px;direction:ltr}
+.tline .seg{position:absolute;top:11px;height:12px;border-radius:4px;opacity:.45}
+.tline .seg.Noa{background:var(--coral)}.tline .seg.Ben{background:var(--teal)}
+.tline .seg.hi{opacity:1;top:8px;height:18px}
+.tline input{position:absolute;inset:0;width:100%;margin:0;background:none;-webkit-appearance:none;appearance:none}
+.tline input::-webkit-slider-runnable-track{height:34px;background:none}
+.tline input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:34px;border-radius:10px;background:var(--navy);margin-top:0}
+.tline input::-moz-range-thumb{width:26px;height:34px;border-radius:10px;background:var(--navy);border:0}
+.ttime{display:flex;justify-content:space-between;direction:ltr;font:600 14px/1 var(--en);color:#8a7b6a}
+.ctrl{display:flex;gap:8px;margin-top:8px}
+.ctrl button{height:50px;border-radius:16px;font-weight:700;font-size:16px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ctrl svg{width:24px;height:24px}
+.c-back{flex:.8;background:#fff;border:3px solid var(--beige)!important}
+.c-play{flex:1.4;background:var(--coral);color:#fff}
+.c-play .iz{display:none}.c-play.on .iz{display:inline}.c-play.on .ip{display:none}
+.c-slow{flex:.9;background:#fff;border:3px solid var(--beige)!important}
+.c-slow.on{background:var(--gold);border-color:var(--gold)!important}
+.qcard{background:#fff;border:3px solid var(--beige);border-radius:22px;padding:12px 14px}
+.qtext{font:700 22px/1.3 var(--en);direction:ltr;text-align:left;display:flex;gap:10px;align-items:flex-start}
+.qtext .n{color:var(--coral)}
+.qtext.hide span.t{filter:blur(7px)}
+.qbtns{display:flex;gap:8px;margin:10px 0}
+.qbtns button{flex:1;height:46px;border-radius:14px;font-weight:700;font-size:15px;white-space:nowrap;background:var(--cream);border:3px solid var(--beige)!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.qbtns svg{width:22px;height:22px}
+.qbtns button.playing{outline:4px solid var(--coral);outline-offset:1px}
+.ans{display:flex;flex-direction:column;gap:8px;direction:ltr}
+.ans button{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:8px 14px;border-radius:16px;background:var(--cream);border:3px solid var(--beige)!important;font:700 20px/1.2 var(--en)}
+.ans button svg{width:24px;height:24px;flex:0 0 auto}
+.ans button.no{opacity:.3;text-decoration:line-through}
+.ans button.yes{background:var(--teal);border-color:var(--teal)!important;color:#fff}
+.full2{display:none;margin-top:10px;font:600 19px/1.3 var(--en);direction:ltr;text-align:left;color:var(--teal)}
+.full2.on{display:block}
+.next2{display:none;width:100%;margin-top:10px;height:54px;border-radius:18px;background:var(--navy);color:#fff;font-size:20px;font-weight:700}
+.next2.on{display:block}
+.hint2{font-size:16px;color:#7d6f60;text-align:center;margin:0}
+
+/* stage 3: one day */
+.sched{background:#fff;border:3px solid var(--beige);border-radius:22px;padding:10px 14px}
+.sched h3{margin:0 0 6px;font:800 22px/1 var(--en);direction:ltr;text-align:left;color:var(--coral)}
+.row{display:flex;align-items:center;gap:12px;direction:ltr;padding:5px 0;border-top:2px dashed var(--beige);font:600 18px/1.2 var(--en)}
+.row:first-of-type{border-top:0}
+.row .tm{font-weight:800;min-width:48px;color:var(--navy)}
+.row svg{width:26px;height:26px;color:var(--coral);flex:0 0 auto}
+
 /* end */
 #end{justify-content:center;align-items:center;text-align:center;gap:16px;padding:24px}
 #end .big{font:800 72px/1 var(--en);color:var(--coral);direction:ltr}
 #end .big svg{width:60px;height:60px;vertical-align:-6px}
 #end p{font-size:22px;margin:0}
 #end button{width:100%;max-width:340px;height:58px;border-radius:18px;font-size:20px;font-weight:700}
-#again{background:var(--coral);color:#fff}#menu{background:#fff;border:3px solid var(--beige)!important}
+#toNext{background:var(--coral);color:#fff}#again{background:var(--gold)}#menu{background:#fff;border:3px solid var(--beige)!important}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .3s 2}
 </style>
@@ -92,19 +152,17 @@ svg#room{height:100%;width:100%;touch-action:none;user-select:none;-webkit-user-
   <section class="scr on" id="start">
     <h1>Noa's Room</h1>
     <div class="he">החדר של נועה</div>
-    <div class="how">
-      <div><b>1</b>שומעים את נועה (אפשר שוב, ואפשר לאט)</div>
-      <div><b>2</b>גוררים את הדבר הנכון למקום הנכון</div>
-      <div><b>3</b>לוחצים <strong>בדיקה</strong>, ואז בוחרים את המילה החסרה</div>
+    <div class="stages" id="stages">
+      <div data-s="1"><b>1</b>החדר של נועה<small>12 משימות</small></div>
+      <div data-s="2"><b>2</b>מקשיבים לשיחה<small>8 שאלות</small></div>
+      <div data-s="3"><b>3</b>היום של נועה<small>8 שאלות</small></div>
     </div>
-    <div class="lv">
-      <button id="go">מתחילים<small>12 משימות</small></button>
-    </div>
+    <div class="lv"><button id="go">מתחילים</button></div>
   </section>
 
   <section class="scr" id="game">
     <div class="top"><div class="dots" id="dots"></div>
-      <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="score">0</span></div>
+      <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="score" id="score">0</span></div>
       <button class="home" id="home">יציאה</button></div>
     <div class="bar">
       <button class="b-play" id="bPlay"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>להקשיב</button>
@@ -125,9 +183,48 @@ svg#room{height:100%;width:100%;touch-action:none;user-select:none;-webkit-user-
     </div>
   </section>
 
+  <section class="scr" id="talk">
+    <div class="top"><b class="sym">2</b><div class="dots" id="tDots"></div>
+      <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="score">0</span></div><button class="home">יציאה</button></div>
+    <div class="pad">
+      <p class="hint2">מקשיבים לשיחה כולה, ואז עונים. אפשר לגרור את הפס ולהקשיב שוב.</p>
+      <div class="player">
+        <div class="who2" id="who2"></div>
+        <div class="tline" id="tline"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="ציר הזמן של השיחה"></div>
+        <div class="ttime"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+        <div class="ctrl"><button class="c-back" id="cBack" aria-label="חמש שניות אחורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/></svg>5</button>
+          <button class="c-play" id="cPlay"><svg viewBox="0 0 24 24"><path class="ip" d="M7 4.5v15l12-7.5z" fill="currentColor"/><path class="iz" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><span>השיחה</span></button>
+          <button class="c-slow" id="cSlow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 3.5-7 8-7s8 3 8 7z"/><path d="M20 15h1.5a1.5 1.5 0 0 0 0-3H20M7 15l-1 3M17 15l1 3M9 8.5 12 15l3-6.5"/></svg>לאט</button></div>
+      </div>
+      <div class="qcard">
+        <div class="qtext"><span class="n" id="tN"></span><span class="t" id="tQ"></span></div>
+        <div class="qbtns"><button id="tQPlay"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>השאלה</button><button id="tSeg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/></svg>שומעים את הקטע</button></div>
+        <div class="ans" id="tAns"></div>
+        <div class="full2" id="tFull"></div>
+        <button class="next2" id="tNext">הבא ←</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="day">
+    <div class="top"><b class="sym">3</b><div class="dots" id="dDots"></div>
+      <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="score">0</span></div><button class="home">יציאה</button></div>
+    <div class="pad">
+      <div class="sched" id="sched"></div>
+      <div class="qcard">
+        <div class="qtext hide" id="dQT"><span class="n" id="dN"></span><span class="t" id="dQ"></span></div>
+        <div class="qbtns"><button id="dPlay"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>להקשיב</button><button id="dSlow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 3.5-7 8-7s8 3 8 7z"/><path d="M20 15h1.5a1.5 1.5 0 0 0 0-3H20M7 15l-1 3M17 15l1 3M9 8.5 12 15l3-6.5"/></svg>לאט</button><button id="dRead">לקרוא</button></div>
+        <div class="ans" id="dAns"></div>
+        <div class="full2" id="dFull"></div>
+        <button class="next2" id="dNext">הבא ←</button>
+      </div>
+    </div>
+  </section>
+
   <section class="scr" id="end">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#E9C46A" stroke="#5A2A0C" stroke-width="1.2" stroke-linejoin="round"/></svg> <span id="endScore"></span></div>
     <p id="endMsg"></p>
+    <button id="toNext">לשלב הבא ←</button>
     <button id="again">עוד 12 משימות חדשות</button>
     <button id="menu">למסך הפתיחה</button>
   </section>
@@ -381,7 +478,7 @@ function check() {
   showMini(R);
 }
 function toast(t) { const m = $('msg'); m.textContent = t; m.classList.add('on'); clearTimeout(m.t); m.t = setTimeout(() => m.classList.remove('on'), 2200); }
-function addStar() { stars++; $('score').textContent = stars; }
+function addStar() { stars++; setScore(); }
 
 function showMini(R) {
   $('full').textContent = R.say;
@@ -400,37 +497,153 @@ function showMini(R) {
   $('sheet').classList.remove('done'); $('sheet').classList.add('on');
 }
 
+let stage = 1;
+const SAVE = 'noa-stage';
+const best = () => Math.min(3, +(localStorage.getItem(SAVE) || 1));
+function unlock(n) { if (n > best()) localStorage.setItem(SAVE, n); }
+function setScore() { document.querySelectorAll('.score').forEach(e => e.textContent = stars); }
+function show(id) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id === 'start') {
+    const b = best();
+    document.querySelectorAll('#stages div').forEach(d => { const n = +d.dataset.s; d.className = n < b ? 'done' : n === b ? 'now' : ''; });
+    $('go').textContent = b === 1 ? 'מתחילים' : `ממשיכים לשלב ${b}`;
+  }
+}
+function stopAll() { player.pause(); talkA.pause(); segEnd = null; }
+function dots(id, n, i) { $(id).innerHTML = Array.from({length: n}, (_, j) => `<i class="${j < i ? 'done' : j === i ? 'on' : ''}"></i>`).join(''); }
+function startStage(n) { stopAll(); stage = n; stars = 0; setScore(); [startGame, startTalk, startDay][n - 1](); }
+
+/* ---------- stage 1: the room ---------- */
 function startGame() {
   set = (set + 1) % SETS.length; PATH = SETS[set];
-  ri = 0; stars = 0; $('score').textContent = 0;
+  ri = 0;
   show('game'); buildRound();
   play(audio('intro'));
   player.onended = () => play(audio(`${key()}-norm`), $('bPlay'));
 }
 function next() {
   ri++;
-  if (ri >= PATH.length) return finish();
+  if (ri >= PATH.length) return finish(PATH.length * 2);
   buildRound(); play(audio(`${key()}-norm`), $('bPlay'));
 }
-function finish() {
-  const max = PATH.length * 2;
+function finish(max) {
+  stopAll(); unlock(stage + 1);
   $('endScore').textContent = `${stars} / ${max}`;
-  $('endMsg').textContent = stars >= max - 2 ? 'מעולה! יש עוד 12 משימות חדשות.' : stars >= max / 2 ? 'יפה מאוד! עוד סיבוב ותגיעו לכל הכוכבים.' : 'כל הכבוד שסיימתם! עוד פעם, ובפעם הזו להקשיב לאט.';
+  const good = stars >= max - 2, ok = stars >= max / 2;
+  $('endMsg').textContent = stage === 3 ? (good ? 'מעולה! סיימתם את כל השלבים.' : 'כל הכבוד! סיימתם את כל השלבים.')
+    : good ? 'מעולה! ממשיכים לשלב הבא.' : ok ? 'יפה מאוד! אפשר להמשיך, או לנסות שוב.' : 'כל הכבוד שסיימתם! כדאי לנסות שוב, ולהקשיב לאט.';
+  $('toNext').style.display = stage < 3 ? '' : 'none';
+  $('toNext').textContent = stage === 1 ? 'לשלב 2: מקשיבים לשיחה ←' : 'לשלב 3: היום של נועה ←';
+  $('again').textContent = stage === 1 ? 'עוד 12 משימות בחדר' : 'עוד פעם';
   show('end');
 }
-function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
 
-$('go').onclick = startGame;
+/* ---------- stage 2: the talk ---------- */
+let ST, talkA = new Audio(), segEnd = null, tq, tTries;
+const SHAPE = {A: '<circle cx="12" cy="12" r="9" fill="currentColor"/>', B: '<rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"/>',
+  C: '<path d="M12 3 21.5 20h-19z" fill="currentColor" opacity=".55"/>', D: '<path d="M12 2.5l2.6 6.2h6.6l-5.3 4 2 6.6L12 15.4l-5.9 3.9 2-6.6-5.3-4h6.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
+function face(who) {
+  const noa = who === 'Noa', shirt = noa ? '#E76F51' : '#2A9D8F';
+  return `<svg viewBox="0 0 120 130"><circle cx="60" cy="66" r="58" fill="#fff" stroke="#E6D3B9" stroke-width="3"/>${noa ? '<path d="M22 60c-6 22-4 44 2 58h72c6-14 8-36 2-58z" fill="#5A2A0C"/>' : ''}
+    <path d="M24 130c0-24 16-34 36-34s36 10 36 34z" fill="${shirt}"/><circle cx="60" cy="58" r="30" fill="#F2C9A5" stroke="#264653" stroke-width="3"/>
+    ${noa ? '<path d="M30 52c0-26 60-26 60 0-14-12-46-12-60 0z" fill="#5A2A0C"/>' : '<path d="M30 54c-2-28 62-28 60 0-10-10-50-10-60 0z" fill="#264653"/>'}
+    <circle cx="50" cy="60" r="3.4" fill="#264653"/><circle cx="70" cy="60" r="3.4" fill="#264653"/><path d="M50 72q10 8 20 0" fill="none" stroke="#264653" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function setupTalk() {
+  const T = ST.talk;
+  talkA.src = audio('talk'); talkA.preload = 'auto';
+  $('who2').innerHTML = ['Noa', 'Ben'].map(w => `<div data-w="${w}">${face(w)}${w}</div>`).join('');
+  $('tline').insertAdjacentHTML('afterbegin', T.lines.map((l, i) =>
+    `<span class="seg ${l.who}" data-i="${i}" style="left:${100 * l.s / T.len}%;width:${100 * (l.e - l.s) / T.len}%"></span>`).join(''));
+  $('tLen').textContent = mmss(T.len);
+}
+talkA.ontimeupdate = () => {
+  const T = ST.talk, t = talkA.currentTime;
+  if (segEnd !== null && t >= segEnd) { talkA.pause(); segEnd = null; }
+  $('seek').value = Math.round(1000 * t / T.len); $('tNow').textContent = mmss(t);
+  const li = T.lines.findIndex(l => t >= l.s && t <= l.e + .3);
+  const w = li >= 0 && !talkA.paused ? T.lines[li].who : null;
+  document.querySelectorAll('#who2 div').forEach(d => d.classList.toggle('on', d.dataset.w === w));
+  document.querySelectorAll('#tline .seg').forEach(sg => sg.classList.toggle('hi', +sg.dataset.i === li));
+};
+talkA.onplay = () => { player.pause(); $('cPlay').classList.add('on'); $('cPlay').querySelector('span').textContent = 'עצירה'; };
+talkA.onpause = talkA.onended = () => { $('cPlay').classList.remove('on'); $('cPlay').querySelector('span').textContent = 'השיחה'; document.querySelectorAll('#who2 div').forEach(d => d.classList.remove('on')); };
+$('seek').oninput = () => { segEnd = null; talkA.currentTime = $('seek').value / 1000 * ST.talk.len; };
+$('cPlay').onclick = () => { if (talkA.paused) { segEnd = null; if (talkA.ended) talkA.currentTime = 0; talkA.play().catch(() => {}); } else talkA.pause(); };
+$('cBack').onclick = () => { talkA.currentTime = Math.max(0, talkA.currentTime - 5); };
+$('cSlow').onclick = () => { const on = $('cSlow').classList.toggle('on'); talkA.playbackRate = on ? .8 : 1; };
+function startTalk() {
+  tq = 0; show('talk'); renderTalk();
+  talkA.currentTime = 0; talkA.play().catch(() => {});
+}
+function renderTalk() {
+  const q = ST.talk.qs[tq]; tTries = 0;
+  dots('tDots', ST.talk.qs.length, tq);
+  $('tN').textContent = tq + 1; $('tQ').textContent = q.q;
+  $('tFull').textContent = q.a; $('tFull').classList.remove('on'); $('tNext').classList.remove('on');
+  $('tAns').innerHTML = q.opts.map((o, j) => `<button data-j="${j}"><svg viewBox="0 0 24 24">${SHAPE['ABCD'[j]]}</svg>${o}</button>`).join('');
+  $('tAns').querySelectorAll('button').forEach(b => b.onclick = () => {
+    if ($('tNext').classList.contains('on') || b.classList.contains('no')) return;
+    tTries++;
+    if (+b.dataset.j === q.ok) {
+      b.classList.add('yes'); if (tTries === 1) { stars++; setScore(); }
+      $('tFull').classList.add('on'); $('tNext').classList.add('on');
+      talkA.pause(); play(audio(`talk-${String(tq + 1).padStart(2, '0')}-a`));
+    } else { b.classList.add('no'); if (tTries === 1) toast('עוד לא. שומעים את הקטע שוב?'); }
+  });
+}
+$('tQPlay').onclick = () => { talkA.pause(); play(audio(`talk-${String(tq + 1).padStart(2, '0')}-q`), $('tQPlay')); };
+$('tSeg').onclick = () => { const [a, b] = ST.talk.qs[tq].seg; player.pause(); talkA.currentTime = Math.max(0, a - .1); segEnd = b + .2; talkA.play().catch(() => {}); };
+$('tNext').onclick = () => { tq++; if (tq >= ST.talk.qs.length) return finish(ST.talk.qs.length); renderTalk(); $('talk').querySelector('.pad').scrollTop = 0; };
+
+/* ---------- stage 3: one day ---------- */
+let dq, dTries;
+function setupDay() {
+  const D = ST.day;
+  $('sched').innerHTML = `<h3>${D.title}</h3>` + D.rows.map(([t, txt, ic]) =>
+    `<div class="row"><span class="tm">${t}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${D.icons[ic]}</svg><span>${txt}</span></div>`).join('');
+}
+function startDay() { dq = 0; show('day'); renderDay(); }
+function renderDay() {
+  const q = ST.day.qs[dq]; dTries = 0;
+  dots('dDots', ST.day.qs.length, dq);
+  $('dN').textContent = dq + 1; $('dQ').textContent = q.q; $('dQT').classList.add('hide');
+  $('dFull').textContent = q.a; $('dFull').classList.remove('on'); $('dNext').classList.remove('on');
+  const opts = q.opts.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+  $('dAns').innerHTML = opts.map(([o, j]) => `<button data-j="${j}">${o}</button>`).join('');
+  $('dAns').querySelectorAll('button').forEach(b => b.onclick = () => {
+    if ($('dNext').classList.contains('on') || b.classList.contains('no')) return;
+    dTries++;
+    if (+b.dataset.j === 0) {
+      b.classList.add('yes'); if (dTries === 1) { stars++; setScore(); }
+      $('dFull').classList.add('on'); $('dNext').classList.add('on'); $('dQT').classList.remove('hide');
+      play(audio(`d-${String(dq + 1).padStart(2, '0')}-a`));
+    } else { b.classList.add('no'); if (dTries === 1) toast('עוד לא. מקשיבים שוב ומסתכלים בלוח.'); }
+  });
+  play(audio(`d-${String(dq + 1).padStart(2, '0')}-q`), $('dPlay'));
+}
+$('dPlay').onclick = () => play(audio(`d-${String(dq + 1).padStart(2, '0')}-q`), $('dPlay'));
+$('dSlow').onclick = () => { play(audio(`d-${String(dq + 1).padStart(2, '0')}-q`), $('dSlow')); player.playbackRate = .75; };
+$('dRead').onclick = () => $('dQT').classList.toggle('hide');
+$('dNext').onclick = () => { dq++; if (dq >= ST.day.qs.length) return finish(ST.day.qs.length); renderDay(); };
+
+/* ---------- buttons ---------- */
+$('go').onclick = () => startStage(best());
 $('bPlay').onclick = () => play(audio(`${key()}-norm`), $('bPlay'));
 $('bSlow').onclick = () => play(audio(`${key()}-slow`), $('bSlow'));
 $('bText').onclick = () => $('say').classList.toggle('on');
 $('bCheck').onclick = check;
 $('next').onclick = next;
-$('home').onclick = () => { player.pause(); show('start'); };
-$('again').onclick = startGame;
+document.querySelectorAll('.home').forEach(b => b.onclick = () => { stopAll(); show('start'); });
+$('toNext').onclick = () => startStage(stage + 1);
+$('again').onclick = () => startStage(stage);
 $('menu').onclick = () => show('start');
 
 fetch('rounds.json').then(r => r.json()).then(d => { DATA = d; });
+fetch('stages.json').then(r => r.json()).then(d => { ST = d; setupTalk(); setupDay(); });
+show('start');
 </script>
 </body>
 </html>
