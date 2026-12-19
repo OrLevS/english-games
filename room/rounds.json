@@ -1,0 +1,35 @@
+{
+ "intro": "Hi! I'm Noa, and this is my room. Listen, and help me!",
+ "levels": {
+  "a": [
+   {"say": "Put the ball on the bed.", "items": ["ball", "cat", "book"], "goals": {"ball": "on-bed"}, "mini": {"text": "Put the ball ___ the bed.", "opts": ["in", "on", "under"], "ok": "on"}},
+   {"say": "Put the cat under the table.", "items": ["cat", "ball", "apple"], "goals": {"cat": "under-table"}, "mini": {"text": "Put the cat ___ the table.", "opts": ["on", "under"], "ok": "under"}},
+   {"say": "Put the book on the shelf.", "items": ["book", "cup", "cap"], "goals": {"book": "on-shelf"}, "mini": {"text": "Put the book ___ the shelf.", "opts": ["in", "on"], "ok": "on"}},
+   {"say": "Put an apple in the bag.", "items": ["apple", "ball", "book"], "goals": {"apple": "in-bag"}, "mini": {"text": "Put ___ apple in the bag.", "opts": ["a", "an"], "ok": "an"}},
+   {"say": "Put the cup on the table.", "items": ["cup", "apple", "cat"], "goals": {"cup": "on-table"}, "mini": {"text": "Put the cup ___ the table.", "opts": ["in", "on", "under"], "ok": "on"}},
+   {"say": "Put the cap on the chair.", "items": ["cap", "book", "cup"], "goals": {"cap": "on-chair"}, "mini": {"text": "Put ___ cap on the chair.", "opts": ["the", "an"], "ok": "the"}},
+   {"say": "Put the cat in the box.", "items": ["cat", "ball", "cap"], "goals": {"cat": "in-box"}, "mini": {"text": "Put the cat ___ the box.", "opts": ["in", "on"], "ok": "in"}},
+   {"say": "Put the phone under the bed.", "items": ["phone", "book", "apple"], "goals": {"phone": "under-bed"}, "mini": {"text": "Put the phone ___ the bed.", "opts": ["on", "under"], "ok": "under"}}
+  ],
+  "b": [
+   {"say": "Put an orange on the table.", "items": ["orange", "apple", "ball"], "goals": {"orange": "on-table"}, "mini": {"text": "Put ___ orange on the table.", "opts": ["a", "an"], "ok": "an"}},
+   {"say": "Put a book in my box.", "items": ["book", "cup", "cap"], "goals": {"book": "in-box-noa"}, "mini": {"text": "Put a book in ___ box.", "opts": ["my", "mine"], "ok": "my"}},
+   {"say": "This cap isn't mine. It's Ben's. Put it in his box.", "items": ["cap", "ball", "book"], "goals": {"cap": "in-box-ben"}, "mini": {"text": "This cap isn't ___.", "opts": ["my", "mine"], "ok": "mine"}},
+   {"say": "Ben is going to the door.", "items": ["ben", "noa"], "goals": {"ben": "at-door"}, "mini": {"text": "Ben is ___ to the door.", "opts": ["go", "goes", "going"], "ok": "going"}},
+   {"say": "I'm going to the window.", "items": ["noa", "ben"], "goals": {"noa": "at-window"}, "mini": {"text": "Noa is ___ the window.", "opts": ["in", "on", "at"], "ok": "at"}},
+   {"say": "Put the cat under my bed.", "items": ["cat", "ball", "apple"], "goals": {"cat": "under-bed"}, "mini": {"text": "Put the cat under ___ bed.", "opts": ["my", "mine"], "ok": "my"}},
+   {"say": "Ben goes to the table.", "items": ["ben", "noa"], "goals": {"ben": "at-table"}, "mini": {"text": "Ben ___ to the table.", "opts": ["go", "goes", "going"], "ok": "goes"}},
+   {"say": "My umbrella is red. Put mine on the bed.", "items": ["umbrella-red", "umbrella-blue", "cap"], "goals": {"umbrella-red": "on-bed"}, "mini": {"text": "My umbrella is red. Put ___ on the bed.", "opts": ["my", "mine"], "ok": "mine"}}
+  ],
+  "c": [
+   {"say": "The blue umbrella isn't mine. Put it in Ben's box.", "items": ["umbrella-blue", "umbrella-red", "ball"], "goals": {"umbrella-blue": "in-box-ben"}, "mini": {"text": "The blue umbrella isn't ___.", "opts": ["my", "mine"], "ok": "mine"}},
+   {"say": "I'm going to the door. But first, put my phone in my bag.", "items": ["noa", "ben", "phone", "cup"], "goals": {"phone": "in-bag", "noa": "at-door"}, "mini": {"text": "I'm ___ to the door.", "opts": ["go", "goes", "going"], "ok": "going"}},
+   {"say": "Put an apple and an orange in my box.", "items": ["apple", "orange", "ball", "cup"], "goals": {"apple": "in-box-noa", "orange": "in-box-noa"}, "mini": {"text": "Put ___ orange in my box.", "opts": ["a", "an"], "ok": "an"}},
+   {"say": "Ben goes to the window every morning. Put him there, and put his cap on the chair.", "items": ["ben", "noa", "cap", "book"], "goals": {"ben": "at-window", "cap": "on-chair"}, "mini": {"text": "Ben ___ to the window every morning.", "opts": ["go", "goes", "going"], "ok": "goes"}},
+   {"say": "The cat is sleeping under the bed, and the ball is on the shelf.", "items": ["cat", "ball", "book", "apple"], "goals": {"cat": "under-bed", "ball": "on-shelf"}, "mini": {"text": "The ball is ___ the shelf.", "opts": ["in", "on", "at"], "ok": "on"}},
+   {"say": "Ben's cap is on my bed, but it isn't mine! Put it in his box.", "items": ["cap", "book", "ball"], "start": {"cap": "on-bed"}, "goals": {"cap": "in-box-ben"}, "mini": {"text": "Ben's cap is on ___ bed.", "opts": ["my", "mine"], "ok": "my"}},
+   {"say": "We have a lesson at four. Put the book and a cup on the table, and put Ben at the table.", "items": ["book", "cup", "ben", "noa", "ball"], "goals": {"book": "on-table", "cup": "on-table", "ben": "at-table"}, "mini": {"text": "We have a lesson ___ four.", "opts": ["in", "on", "at"], "ok": "at"}},
+   {"say": "On Thursday, Ben and I are going to the mall. Put Ben and me at the door.", "items": ["ben", "noa", "cat"], "goals": {"ben": "at-door", "noa": "at-door"}, "mini": {"text": "Ben and I are going to the mall ___ Thursday.", "opts": ["in", "on", "at"], "ok": "on"}}
+  ]
+ }
+}
