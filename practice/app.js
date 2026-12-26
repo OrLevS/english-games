@@ -126,7 +126,7 @@ function sayIt(arr,i){
  page('עכשיו תורי לדבר',prog(i+1,arr.length)+art(v,heb[j],'art')+'<div class="word" dir="ltr">'+v+'</div>'+row(playBtn(v,'למילה')+playBtn(v+'Ex','למשפט'))+'<p>הקליטי את המילה או את כל המשפט.</p><p class="en">'+en(voices[v+'Ex'])+'</p><div id="rec"></div>'+row(link('verbs','בחירת מילים','quiet')));
  recorder(true,r=>{
  let tokens=r.text.toLowerCase().match(/[a-z]+/g)||[],hit=tokens.includes(v)||(v==='write'&&tokens.includes('right'));
- get('response').innerHTML=hit?'שמעתי את המילה '+en(v)+'. עכשיו נסי להגיד אותה במשפט.':'הזיהוי לא בטוח. השווי את ההקלטה שלך לדוגמה. אפשר לנסות שוב עם כל המשפט.';
+ get('response').innerHTML=hit?'שמעתי את המילה '+en(v)+(tokens.length>1?' בתוך משפט. נהדר.':'. עכשיו נסי להגיד אותה במשפט.'):'הזיהוי לא בטוח. השווי את ההקלטה שלך לדוגמה. אפשר לנסות שוב עם כל המשפט.';
  get('response').innerHTML+=row(playBtn(v,'שומעות שוב',.78));sound(hit?'yes':'try');
  get('forward').innerHTML=row(btn('next',i+1===arr.length?'סיימתי את הסבב':'למילה הבאה','primary'));
  bind('next',()=>i+1<arr.length?sayIt(arr,i+1):page('סיימת את הסבב','<p>תרגלת בקול '+arr.length+' מילים. מה תרצי לעשות עכשיו?</p>'+row(link('memory','למשחק הזיכרון','primary')+link('verbs','לעוד מילים'))))
@@ -142,7 +142,19 @@ function feedback(r,stage,key){
  if(words.length>=8&&(r.maxGap<.18||words.length/r.seconds>3.25))return ['pause',good,'נסו לעצור לרגע בין שני רעיונות, למשל לפני '+en('but')+'.'];
  if((stage===0||stage===3)&&!now&&!continuous)return ['detail',good,'הוסיפו מה קורה כרגע. אפשר להתחיל במילים '+en('Right now, I am …')];
  if((stage===0||stage===3)&&!habit)return ['detail',good,'ספרו גם על הרגל. אפשר להתחיל במילים '+en('I usually …')];
- if(words.length<4)return ['detail',good,'נסו לענות במשפט שלם. אפשר להתחיל כך · '+en(hints[key][1])];
+ if(stage===1||stage===2){
+ const followup={
+ where:[/\b(in|at|on|park|home|school|outside|gym|garden|yard|court|field)\b/,'הפעם שאלתי איפה. נסו להוסיף מקום, למשל '+en('in the park')+'.','הוספת מקום. אפשר לספר גם עם מי.'],
+ who:[/\b(with|alone|friends?|brothers?|sisters?|family|parents?|mom|dad|mum|cousins?|classmates?)\b/,'השאלה היא עם מי. אפשר להתחיל כך · '+en('I spend time with …'),'שמעתי עם מי. נסו להוסיף מה אתם עושים יחד.'],
+ now:[continuous||now,'נסו לתאר מה קורה ברגע זה. למשל '+en('I am reading a book.'),'מתי עוד אתם עושים את זה? אפשר להוסיף הרגל.'],
+ usually:[habit,'אפשר להדגיש את ההרגל בעזרת '+en('I usually …'),'אפשר להוסיף למי ששומע אתכם פרט על המקום.'],
+ why:[/\b(because|fun|nice|interesting|happy|relax|exciting)\b/,'נסו להסביר את הסיבה. אפשר להתחיל עם '+en('I like it because …'),'נסו להדגיש בקול את המילה שנותנת את הסיבה.'],
+ what:[/\b(read|books?|stories|comics?|magazines?|manga)\b/,'נסו לספר מה אתם קוראים. '+en('I like to read …'),'אפשר להוסיף מתי אתם קוראים.'],
+ draw:[/\b(draw|animals?|cats?|dogs?|flowers?|people|faces?)\b/,'נסו לספר מה אתם מציירים. '+en('I like to draw …'),'אפשר להוסיף למי אתם מראים את הציור.']
+ }[key];
+ if(followup){let [p,t,u]=followup,matched=typeof p==='boolean'?p:p.test(s);return [matched&&stage===1?'good':'detail',good,matched?u:t]}
+ }
+ if(words.length<3)return ['detail',good,'נסו להוסיף עוד פרט. אפשר להיעזר בפתיח '+en(hints[key][1])];
  if(habit&&now)return ['times',good,'בהקלטה הבאה הדגישו בקול את ההבדל בין '+en('usually')+' לבין '+en('now')+'.'];
  return [stage===1?'good':'detail',good,'נסו להוסיף עוד פרט קטן, כמו איפה או עם מי.']
 }
@@ -163,6 +175,11 @@ function talk(stage=0,auto=false){
  follow=[first,/\bnow\b/.test(t)&&first!=='who'?'who':'now']}
  get('response').innerHTML='<h2>מה שמעתי?</h2>'+(r.text?'<p class="trans" dir="ltr">'+esc(r.text)+'</p><p class="note">התמלול עלול לפספס מילים. אפשר לבדוק מול ההקלטה.</p>':'')+'<p><b>'+good+'</b></p><p>'+tip+'</p>'+row(playBtn(cue,'משוב באנגלית')+playBtn('model','דוגמה לאט',.78));
  sound(cue);
+ if(stage===3&&session[0]?.text&&r.text){
+ const prev=session[0].text.toLowerCase(),fresh=r.text.toLowerCase();
+ const newWord=['usually','now','because','but','after','with','when','if','also','before','without','so'].find(x=>fresh.split(/[^a-z]+/).includes(x)&&!prev.split(/[^a-z]+/).includes(x));
+ if(newWord)get('response').innerHTML+=panel('בתמלול השני הופיעה גם המילה '+en(newWord)+'. הקשיבו לשתי ההקלטות ובדקו מה היא מוסיפה.');
+ }
  get('forward').innerHTML=row(btn('next',['לשאלה הראשונה','לשאלה נוספת','להקלטה השנייה','להשוואת ההקלטות'][stage],'primary'));
  bind('next',()=>stage===3?summary():talk(stage+1,true))
  });

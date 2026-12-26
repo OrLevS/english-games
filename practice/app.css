@@ -28,3 +28,10 @@ menu{padding:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 #msg:empty{display:none}body.ol-ui{width:100%;max-width:100vw;overflow-x:clip}.links img{margin:0;flex:none}.links a{min-width:0}
 @media(min-width:860px){body.ol-ui:has(#rec) main{max-width:900px}main:has(#rec) .art{height:155px}main:has(#rec) .row{margin-block:10px}}
+@font-face{font-family:Andika;src:url(fonts/Andika.ttf);font-display:swap}
+body.ol-ui .letters button{font-family:Andika,Arial;line-height:1.25;padding:4px 6px 10px}
+.letters{align-items:center}.ol-ui #phon [lang=en]{font-family:Andika,Arial}
+body.ol-ui .word{font-family:Andika,Arial;font-weight:normal;line-height:1.4}
+.run{clip-path:polygon(0 0,100% 0,100% 64%,73% 64%,73% 100%,0 100%)}.watch{clip-path:polygon(23% 0,100% 0,100% 100%,0 100%,0 60%,23% 60%)}
+img.run,img.watch{aspect-ratio:1/1}
+@media(max-width:520px){.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:278px}.ol-ui .letters button{width:100%;height:67px}.ol-ui #phon{min-height:86px;margin-block:9px}.ol-ui .letters+.panel{padding:8px 6px}}
