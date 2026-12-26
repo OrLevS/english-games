@@ -1,0 +1,30 @@
+#app{max-width:560px}
+#app h1{font-size:clamp(39px,8vw,60px)}
+#app h2{font-size:clamp(29px,6vw,36px)}
+.weeks{display:flex;justify-content:center;gap:10px;margin:12px auto 20px}
+.ol-ui .weeks button[aria-pressed=true]{background:var(--n);color:white}
+#app .lab{display:grid;grid-template-columns:repeat(3,1fr);max-width:320px;gap:10px;margin:15px auto}
+#app .lab button{width:100%;height:clamp(66px,11dvh,86px)}
+.blends{border-top:2px solid var(--m);margin-top:8px;padding-top:6px}
+#app .heroLetter,.sample,.compare span{font:normal clamp(90px,17dvh,125px)/1.15 Andika,Arial;color:var(--n);padding:2px 28px 15px}
+#app .heroLetter{background:white;min-width:165px;border-radius:28px;border-color:var(--m);margin-top:10px}
+#app .keyword{font-size:26px;margin-bottom:10px}
+#app .keyword bdi,.wordList button{font-family:Andika,Arial}
+#app .panel{max-width:390px}
+#app .scan,#app .pair,.prior{display:flex;flex-wrap:nowrap;gap:clamp(5px,2vw,12px);justify-content:center;align-items:center;max-width:none;margin:24px auto}
+#app .scan button{height:clamp(64px,17vw,84px);width:min(16vw,78px);font-size:clamp(33px,8vw,46px);padding:0 0 7px}
+#app .pair button,.prior span{width:clamp(84px,24vw,122px);height:clamp(88px,25vw,125px);font:normal clamp(41px,11vw,60px)/1.3 Andika,Arial;padding:1px 0 9px}
+#app .pair button:disabled{opacity:.45}
+#app .letters button.chosen{opacity:1;position:relative}
+#app .scan .chosen::after{content:'✓';font:700 14px Arial;position:absolute;top:2px;right:4px}
+.prior span{display:flex;align-items:center;justify-content:center;background:var(--lk-mint-pale);border-radius:14px}
+#app .prior+.tiles{margin-top:-14px}
+.pad{background:white;border:2px solid var(--lk-aqua-soft);border-radius:20px;overflow:hidden;max-width:348px;margin:0 auto}
+#pad{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:linear-gradient(to bottom,transparent 36%,var(--m) 36%,var(--m) 37%,transparent 37%,transparent 74%,var(--m) 74%,var(--m) 75%,transparent 75%)}
+.compare,.wordList{display:flex;align-items:center;justify-content:center;gap:12px}
+.compare span{font-size:62px;padding:0 0 10px}
+#app .wordList button{font:normal clamp(32px,9vw,48px)/1.35 Andika,Arial;min-width:120px;background:var(--m);border-color:var(--m);border-radius:20px;padding:6px 18px 12px}
+.wordList{margin:20px auto;flex-wrap:wrap}
+#app .wordList svg{width:24px}
+#fb:not(:empty){margin:14px 0;font-weight:bold}
+@media(max-height:710px){header{padding-block:10px 4px}#app h1{font-size:38px}.row,.weeks{margin-block:9px}#app .lab{gap:7px;margin:9px auto;max-width:258px}#app .lab button{height:61px;font-size:37px}.pad{max-width:260px}#app .pair,.prior{margin:16px auto}}
