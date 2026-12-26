@@ -1,0 +1,130 @@
+
+:root{
+  /* Core palette */
+  --lk-cream:#F7F5F0;
+  --lk-cream-warm:#FBF3EA;
+  --lk-card:#FAF7F2;
+  --lk-terracotta:#E0714B;
+  --lk-orange:#F0A868;
+  --lk-mustard:#E8C766;
+  --lk-teal:#2E8C82;
+  --lk-navy:#20404A;
+
+  /* Surface tints — large areas only */
+  --lk-aqua-soft:#7BA9A0;
+  --lk-mint:#CCE5E0;
+  --lk-mint-pale:#EAF3F1;
+
+  /* Text */
+  --lk-ink:#20404A;
+  --lk-body:#4A4038;
+  --lk-muted:#7A7166;
+  --lk-on-dark:#FBF3EA;
+  --lk-on-dark-body:#C9D8D5;
+  --lk-on-aqua:#F4FAF9;
+  --lk-rule:#E5DFD3;
+
+  /* Orange hierarchy: level 1 → 3 */
+  --lk-level-1:#E0714B;
+  --lk-level-2:#EFA45F;
+  --lk-level-3:#DFBF6E;
+
+  /* Type */
+  --lk-font-display:'SKF Pogo',system-ui,sans-serif;
+  --lk-font-heading:'SKF Mitzmutz',system-ui,sans-serif;
+  --lk-font-body:'SKF Mush',system-ui,sans-serif;
+  --lk-font-ui:'Rubik',system-ui,sans-serif;
+  --lk-font-label:'Baloo 2',system-ui,sans-serif;
+  --lk-size-hero:clamp(44px,7vw,96px);
+  --lk-size-h1:clamp(34px,5.5vw,72px);
+  --lk-size-h2:clamp(30px,4vw,46px);
+  --lk-size-h3:26px;
+  --lk-size-lede:clamp(19px,2vw,25px);
+  --lk-size-body:19px;
+  --lk-size-small:15px;
+  --lk-size-label:13px;
+  --lk-tracking-label:3px;
+  --lk-leading-tight:1.05;
+  --lk-leading-body:1.85;
+
+  /* Rhythm */
+  --lk-content-width:1100px;
+  --lk-section-y:120px;
+  --lk-section-y-mobile:72px;
+  --lk-gutter:80px;
+  --lk-gap:20px;
+  --lk-wave-h:110px;
+  --lk-wave-h-mobile:60px;
+
+  /* Shape & depth */
+  --lk-radius-card:16px;
+  --lk-radius-panel:20px;
+  --lk-radius-chip:14px;
+  --lk-radius-pill:999px;
+  --lk-shadow-card:0 8px 26px rgba(32,64,74,.10);
+  --lk-shadow-card-hover:0 14px 34px rgba(32,64,74,.16);
+  --lk-shadow-lift:0 10px 30px rgba(32,64,74,.12);
+
+  /* Motion */
+  --lk-ease:cubic-bezier(.4,0,.2,1); /* @kind other */
+  --lk-dur:180ms; /* @kind other */
+  --lk-hover-rise:-4px;
+  --lk-breath:2s; /* @kind other */
+  --lk-parallax-far:110; /* @kind other */
+  --lk-parallax-mid:62; /* @kind other */
+  --lk-parallax-near:24; /* @kind other */
+
+  /* ——— Lesson decks (1920×1080) ——— */
+  --lk-slide-w:1920px;
+  --lk-slide-h:1080px;
+  --lk-slide-bg:#F7F5F0;
+  --lk-slide-bg-teacher:#FBF3EA;
+  --lk-slide-card:#FFFFFF;
+
+  /* Content tints — light, ink text on top */
+  --lk-peach:#FBE3CE;
+  --lk-mustard-pale:#F7EBC4;
+  /* (mint #CCE5E0 and mint-pale #EAF3F1 above serve decks too) */
+
+  /* Deck type scale */
+  --lk-slide-hero:210px;
+  --lk-slide-title:88px;
+  --lk-slide-title-min:74px;
+  --lk-slide-lede:38px;
+  --lk-slide-body:30px;
+  --lk-slide-body-min:24px;
+  --lk-size-eyebrow:26px;
+  --lk-tracking-eyebrow:4px;
+
+  /* Collage shapes */
+  --lk-radius-slide-card:80px;
+  --lk-radius-squircle:52px;
+  --lk-radius-arch:48px 48px 999px 999px;
+  --lk-radius-corner-break:18px;
+  --lk-collage-offset:40px;
+  --lk-stripe-w:82px;
+
+  /* Hand marks */
+  --lk-marker-h:20px;
+  --lk-marker-w:62%;
+  --lk-marker-rot:-1.2deg; /* @kind other */
+  --lk-circle-ring:5px;
+  --lk-circle-rot:-2deg; /* @kind other */
+  --lk-sticker-rot:-2deg; /* @kind other */
+  --lk-doodle-rot:10deg; /* @kind other */
+}
+
+
+/* Web adaptations. Original --lk-* values above remain unchanged. */
+:root {
+ --ol-bg:var(--lk-cream); --ol-surface:var(--lk-card);
+ --ol-ink:#17323A; --ol-body:#4A4038; --ol-muted:#645B52;
+ --ol-action:#9B432B; --ol-action-hover:#803620; --ol-link:#276F67;
+ --ol-border:#81796F; --ol-focus:#17323A;
+ --ol-font-body:'Rubik',Arial,sans-serif;
+ --ol-font-display:'SKF Pogo',Arial,sans-serif;
+ --ol-space-1:4px; --ol-space-2:8px; --ol-space-3:12px;
+ --ol-space-4:16px; --ol-space-6:24px; --ol-space-8:32px;
+ --ol-space-12:48px; --ol-space-18:72px; --ol-space-30:120px;
+ --ol-touch:44px;
+}

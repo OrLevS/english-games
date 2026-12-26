@@ -1,0 +1,5 @@
+Speech-to-text runs in the browser. No remote speech endpoint.
+Transformers.js 2.17.2 by Xenova / Hugging Face. https://github.com/huggingface/transformers.js (Apache 2.0)
+Whisper Tiny English, Apache 2.0 distribution by Xenova https://huggingface.co/Xenova/whisper-tiny.en at 79fb389fc764e7c395bd330e9531d9d32ada7049
+Original Whisper by OpenAI (MIT). ONNX Runtime Web by Microsoft (MIT).
+See license files alongside this notice.
