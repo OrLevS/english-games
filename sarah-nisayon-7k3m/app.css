@@ -48,3 +48,13 @@ header{justify-content:center;padding-block:20px 12px;color:var(--lk-muted)}
 #coach h3{font:normal 25px/1.2 mitz,Arial;margin:0 0 6px}
 #coach .panel{text-align:start}#coach .panel p+p{margin-top:12px}#coach .panel .en{direction:ltr;text-align:left}
 #coach details{margin-top:10px}#coach .coachMore>summary{text-align:center}
+
+/* Yuval: one screen */
+.ol-ui .bigRec{font-size:24px;padding:20px 34px}
+#app .art{height:150px}
+#out{max-width:640px;margin:18px auto 0}#out:empty{display:none}
+#out h2{font:normal 26px/1.2 mitz,Arial;margin:0 0 8px}
+#out .panel{text-align:start;margin-block:12px}
+#out .fix{padding-block:12px}#out .fix+.fix{border-top:2px solid var(--m)}#out .fix p{margin:4px 0}
+#out .en{direction:ltr;text-align:left}#out .said{opacity:.8}#out .better{font-weight:bold;font-size:20px}
+#out .better mark{background:#f7dc8c;color:inherit;border-radius:5px;padding:0 3px}
