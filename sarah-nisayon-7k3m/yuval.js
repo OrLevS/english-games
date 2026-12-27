@@ -1,5 +1,6 @@
 'use strict';
 // One screen: record, then feedback. The recording stays on the device; the text is sent automatically.
+// Two listeners: recorder.js writes the sentence, hear-worker.js checks what was really said (verbatim.js).
 (()=>{
 const D=document,app=D.getElementById('app'),get=id=>D.getElementById(id),api=D.querySelector('meta[name="sarah-api"]').content,LIMIT=60;
 const esc=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';'),en=s=>'<bdi lang="en" dir="ltr">'+esc(s)+'</bdi>';
@@ -34,10 +35,34 @@ async function finish(){
  try{
   take=await SpeechPractice.end(false,status);
   if(!take.text)throw Error(take.offline?'offline':'silent');
-  status('');coach(take.text,pace(take));
+  const mine=turn,heard=await listenAgain(take);if(mine!==turn)return;
+  status('');coach(heard.text,pace(take),heard);
  }catch(e){if(e.message==='cancelled')return;ready();status(e.message==='silent'?'לא שמעתי דיבור ברור. נסו שוב, קצת יותר קרוב למיקרופון.':e.message==='short'?'ההקלטה קצרה מדי. לוחצים על "סיימתי" אחרי המילה האחרונה.':'זיהוי הדיבור לא נטען. בדקו את החיבור ונסו שוב.')}
 }
 
+// Returns the sentence as it was said. If the second listener is unavailable, the first text is used.
+async function listenAgain(t){
+ const plain={text:t.text,shown:null,sounds:[]};let w,timer;
+ try{
+  SpeechPractice.terminate(); // free memory before loading the second model
+  const n=Math.ceil(t.buffer.duration*16000),c=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,16000),src=c.createBufferSource();
+  src.buffer=t.buffer;src.connect(c.destination);src.start();const samples=(await c.startRendering()).getChannelData(0).slice();
+  status('מקשיבים שוב, מילה במילה…');
+  return await new Promise((ok,no)=>{
+   w=new Worker(new URL('../sarah-nisayon-7k3m/hear-worker.js?v=1',document.baseURI),{type:'module'});
+   const wait=()=>{clearTimeout(timer);timer=setTimeout(()=>no(Error('timeout')),60000)};wait();
+   w.onerror=no;w.onmessage=({data:d})=>{wait();if(d.bytes)status('מקשיבים שוב, מילה במילה… '+Math.floor(d.bytes/1e6)+' מתוך 95 MB');else if(d.result)ok(d.result);else no(Error(d.error))};
+   w.postMessage({samples,text:t.text},[samples.buffer]);
+  });
+ }catch(e){console.warn('second listener:',e.message);return plain}
+ finally{clearTimeout(timer);w?.terminate()}
+}
+function soundsHtml(list){
+ if(!list?.length)return '';
+ const seen=[...new Map(list.map(x=>[x.word,x])).values()].slice(0,3);
+ return '<div class="panel warm"><h2>הצליל '+en('TH')+'</h2>'+seen.map(x=>'<div class="fix"><p>המילה '+'<b>'+en(x.word)+'</b> נשמעה לי כמו '+en(x.heard)+'.</p>'+sayBtn(x.word)+'</div>').join('')+
+  '<p>שמים את קצה הלשון בין השיניים ומוציאים אוויר. ב־'+en('think')+' בלי קול, וב־'+en('this')+' עם קול.</p></div>';
+}
 // Speaking pace, measured from the recording itself on the device.
 function pace(t){
  const a=t.buffer.getChannelData(0),step=Math.round(t.buffer.sampleRate*.02),lv=[];
@@ -62,7 +87,7 @@ function better(quote,model){
  let i=0,j=0,o=[];while(j<c.length){if(i<a.length&&k(a[i])===k(c[j])){o.push(esc(c[j]));i++;j++}else if(i<a.length&&L[i+1][j]>=L[i][j+1])i++;else{o.push('<mark>'+esc(c[j])+'</mark>');j++}}
  return '<bdi lang="en" dir="ltr">'+o.join(' ')+'</bdi>';
 }
-function html(r,text,p){
+function html(r,text,p,h){
  const reply='<p class="en coachReply" style="text-align:center">'+en(r.reply_en)+'</p>';
  if(r.care)return reply+'<div class="panel"><p>מה שסיפרתם חשוב. כדאי לדבר על זה עם מבוגר שאתם סומכים עליו, כמו הורה, מורה או יועצת.</p><p>אפשר גם להתקשר לער״ן, <bdi dir="ltr">1201</bdi>, בכל שעה. במצב חירום מתקשרים ל־<bdi dir="ltr">100</bdi>.</p></div>';
  if(r.unclear)return reply+'<p>לא הבנתי מספיק. נסו להקליט משפט אחד קצר.</p>';
@@ -70,13 +95,13 @@ function html(r,text,p){
  (r.misheard?'<p>שמעתי '+en(r.misheard)+'. אם אמרתם מילה אחרת, תקנו למעלה.</p>':'')+
  '<div class="panel"><h2>מה עבד טוב</h2>'+(r.progress_he?'<p>'+he(r.progress_he)+'</p>':'')+(r.strengths.map(s=>'<p><b>'+en(s.quote)+'</b><br>'+he(s.note_he)+'</p>').join('')||(r.progress_he?'':'<p>דיברתם באנגלית וסיפרתם על עצמכם.</p>'))+'</div>'+
  (r.syntax.length?'<div class="panel warm"><h2>איך בונים את המשפט</h2>'+r.syntax.map(s=>'<div class="fix"><p class="en said">'+en(s.quote)+'</p><p class="en better">'+better(s.quote,s.model_en)+'</p><p>'+he(s.why_he)+'</p>'+sayBtn(s.model_en)+'</div>').join('')+'</div>':'')+
- paceHtml(p,text)+
+ soundsHtml(h?.sounds)+paceHtml(p,text)+
  (r.expression?'<div class="panel"><h2>רעיון להוסיף</h2><p>'+he(r.expression.hint_he)+'</p><p class="en"><b>'+en(r.expression.model_en)+'</b></p></div>':'');
 }
-async function coach(text,p){
+async function coach(text,p,h){
  const mine=++turn,before=last&&last.take!==take?last:null;
  ready();
- out.innerHTML='<div class="panel"><h2>מה ששמעתי</h2><p class="en">'+en(text)+'</p><div class="row"><button class="mini" id="replay">'+icon('sound')+'ההקלטה שלי</button><button class="mini" id="fix">לא אמרתי את זה</button></div><div id="editor"></div></div><div id="fb"><p>רגע, המשוב בדרך…</p></div>';
+ out.innerHTML='<div class="panel"><h2>מה ששמעתי</h2><p class="en">'+(h?.shown?'<bdi lang="en" dir="ltr">'+h.shown.map(x=>x.th?'<mark>'+esc(x.t)+'</mark>':esc(x.t)).join(' ')+'</bdi>':en(text))+'</p><div class="row"><button class="mini" id="replay">'+icon('sound')+'ההקלטה שלי</button><button class="mini" id="fix">לא אמרתי את זה</button></div><div id="editor"></div></div><div id="fb"><p>רגע, המשוב בדרך…</p></div>';
  const mark=take;
  get('replay').onclick=()=>{if(!hot){hush();SpeechPractice.play(mark)}};
  get('fix').onclick=()=>{
@@ -90,9 +115,9 @@ async function coach(text,p){
   const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,before:before?.text||'',tip:before?.tip||''}),signal:ctrl.signal,credentials:'omit'});
   if(!res.ok)throw Error();
   const r=await res.json();if(mine!==turn)return;
-  get('fb').innerHTML=html(r,text,p);
+  get('fb').innerHTML=html(r,text,p,h);
   last={text,take:mark,tip:r.syntax?.[0]?.why_he||r.expression?.hint_he||''};ready();
- }catch{if(mine===turn){get('fb').innerHTML='<p>המשוב לא הגיע.</p><button id="retry" class="primary">לנסות שוב</button>'+paceHtml(p,text);get('retry').onclick=()=>coach(text,p)}}
+ }catch{if(mine===turn){get('fb').innerHTML='<p>המשוב לא הגיע.</p><button id="retry" class="primary">לנסות שוב</button>'+soundsHtml(h?.sounds)+paceHtml(p,text);get('retry').onclick=()=>coach(text,p,h)}}
  finally{clearTimeout(t)}
 }
 D.addEventListener('click',e=>{const x=e.target.closest('[data-say]');if(x&&!hot)say(x.dataset.say)});

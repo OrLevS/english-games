@@ -57,4 +57,4 @@ header{justify-content:center;padding-block:20px 12px;color:var(--lk-muted)}
 #out .panel{text-align:start;margin-block:12px}
 #out .fix{padding-block:12px}#out .fix+.fix{border-top:2px solid var(--m)}#out .fix p{margin:4px 0}
 #out .en{direction:ltr;text-align:left}#out .said{opacity:.8}#out .better{font-weight:bold;font-size:20px}
-#out .better mark{background:#f7dc8c;color:inherit;border-radius:5px;padding:0 3px}
+#out mark{background:#f7dc8c;color:inherit;border-radius:5px;padding:0 3px}
