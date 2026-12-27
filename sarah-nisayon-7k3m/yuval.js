@@ -12,7 +12,7 @@ let hot=false,take=null,last=null,strength=0,ctrl=null,turn=0;
 
 app.innerHTML='<h1>מדברים עם יובל</h1><img id="pic" class="art" src="pics/sing.webp" alt=""><p id="lead">ספרו על עצמכם באנגלית: מה אתם עושים בדרך כלל, ומה אתם עושים עכשיו.</p>'+
  '<div class="row"><button id="recBtn" class="primary bigRec"></button></div><div id="level" hidden><div class="track"><div id="volume"></div></div></div><div id="recStatus" role="status"></div>'+
- '<div id="out" aria-live="polite"></div><p class="note">ההקלטה נשארת בטלפון. הטקסט שזוהה נשלח לקבלת משוב, אז לא אומרים שם מלא, טלפון או כתובת.<br>בפעם הראשונה יורדים כ־52 מ״ב, ועדיף ברשת אלחוטית.</p>';
+ '<div id="out" aria-live="polite"></div>';
 const b=get('recBtn'),out=get('out'),status=s=>get('recStatus').textContent=s;
 const ready=()=>{hot=false;b.disabled=false;b.className='primary bigRec';b.innerHTML=icon('mic')+(last?'מקליטים שוב':'מתחילים להקליט')};
 const hush=()=>{window.speechSynthesis?.cancel();SpeechPractice.stopPlayback()};
